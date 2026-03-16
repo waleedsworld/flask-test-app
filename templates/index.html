@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A tiny Flask card app that live-analyses your text: characters, words, sentences, reading time and a reversed copy.">
+    <meta name="color-scheme" content="light dark">
+    <title>Flask Card App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="card">
+        <h1>Flask Card App 🚀</h1>
+        <p class="subtitle">Type something and watch the stats update live.</p>
+
+        <form id="analyzeForm" novalidate>
+            <div class="input-group">
+                <label for="userInput">Your text</label>
+                <textarea id="userInput" name="text"
+                          placeholder="Start typing and the card counts along…"
+                          aria-describedby="status"></textarea>
+            </div>
+            <button type="button" class="btn" id="analyzeBtn">Analyse text</button>
+        </form>
+
+        <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+        <section class="stats" id="stats" aria-label="Text statistics"></section>
+
+        <p class="reversed">
+            <strong>Reversed</strong>
+            <span id="reversedText">—</span>
+        </p>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
