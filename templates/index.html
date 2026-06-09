@@ -10,7 +10,14 @@
 </head>
 <body>
     <main class="card">
-        <h1>Flask Card App 🚀</h1>
+        <div class="card-header">
+            <h1>Flask Card App 🚀</h1>
+            <button type="button" class="theme-toggle" id="themeToggle"
+                    aria-pressed="false" title="Toggle dark mode">
+                <span aria-hidden="true" id="themeIcon">🌙</span>
+                <span class="visually-hidden" id="themeLabel">Switch to dark mode</span>
+            </button>
+        </div>
         <p class="subtitle">Type something and watch the stats update live.</p>
 
         <form id="analyzeForm" novalidate>
@@ -20,12 +27,15 @@
                           placeholder="Start typing and the card counts along…"
                           aria-describedby="status"></textarea>
             </div>
-            <button type="button" class="btn" id="analyzeBtn">Analyse text</button>
+            <button type="button" class="btn" id="analyzeBtn">
+                <span class="spinner" aria-hidden="true"></span>
+                <span id="analyzeBtnLabel">Analyse text</span>
+            </button>
         </form>
 
         <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
 
-        <section class="stats" id="stats" aria-label="Text statistics"></section>
+        <section class="stats" id="stats" aria-label="Text statistics" aria-busy="false"></section>
 
         <p class="reversed">
             <strong>Reversed</strong>

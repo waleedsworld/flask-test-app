@@ -7,19 +7,33 @@
     --border: #e4e4ef;
     --accent: #667eea;
     --accent-2: #764ba2;
+    --accent-value: #4f5fd6;
     --stat-bg: #f5f5fb;
     --shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
+/* Shared dark palette, applied both automatically (system preference) and
+   when the user explicitly opts in via the theme toggle. */
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
         --card-bg: #1e1e2a;
         --text: #ececf4;
         --muted: #a3a3b8;
         --border: #33334a;
+        --accent-value: #97a4ff;
         --stat-bg: #26263a;
         --shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
     }
+}
+
+:root[data-theme="dark"] {
+    --card-bg: #1e1e2a;
+    --text: #ececf4;
+    --muted: #a3a3b8;
+    --border: #33334a;
+    --accent-value: #97a4ff;
+    --stat-bg: #26263a;
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
 }
 
 * {
@@ -49,6 +63,13 @@ body {
     width: 100%;
 }
 
+.card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
 h1 {
     color: var(--text);
     margin-bottom: 8px;
@@ -60,6 +81,33 @@ h1 {
     color: var(--muted);
     margin-bottom: 28px;
     font-size: 1.05em;
+}
+
+.theme-toggle {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--stat-bg);
+    color: var(--text);
+    font-size: 1.25em;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--accent-2);
+    outline-offset: 3px;
 }
 
 .input-group {
@@ -104,6 +152,10 @@ textarea:focus {
     cursor: pointer;
     transition: transform 0.2s, box-shadow 0.2s;
     width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
 }
 
 .btn:hover {
@@ -120,11 +172,43 @@ textarea:focus {
     outline-offset: 3px;
 }
 
+.btn[aria-busy="true"] {
+    cursor: progress;
+    opacity: 0.85;
+}
+
+.btn[aria-busy="true"]:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 3px solid rgba(255, 255, 255, 0.45);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+.btn:not([aria-busy="true"]) .spinner {
+    display: none;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
 .stats {
     margin-top: 28px;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     gap: 12px;
+}
+
+.stats[data-busy="true"] {
+    opacity: 0.55;
+    transition: opacity 0.2s;
 }
 
 .stat {
@@ -138,7 +222,7 @@ textarea:focus {
     display: block;
     font-size: 1.6em;
     font-weight: 700;
-    color: var(--accent);
+    color: var(--accent-value);
 }
 
 .stat .label {
@@ -147,6 +231,16 @@ textarea:focus {
     font-size: 0.85em;
     color: var(--muted);
     font-weight: 500;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 24px 16px;
+    background: var(--stat-bg);
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 0.95em;
 }
 
 .reversed {
@@ -174,4 +268,21 @@ textarea:focus {
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+}
+
+/* Respect users who ask for less motion: no transforms, spins or slides. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .btn:hover,
+    .theme-toggle:hover {
+        transform: none;
+    }
 }
