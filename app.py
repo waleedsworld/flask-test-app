@@ -8,13 +8,38 @@ health check) so it is a comfy starting point for something bigger.
 
 import os
 import re
+from datetime import timedelta
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, Response, jsonify, render_template, request, url_for
 
 app = Flask(__name__)
 
+# Cache hashless static assets aggressively; they are tiny and rarely change.
+# Browsers may hold onto CSS/JS/favicon for a month before revalidating.
+app.config["SEND_FILE_MAX_AGE_DEFAULT"] = timedelta(days=30)
+
 # Average adult silent reading speed, words per minute.
 WORDS_PER_MINUTE = 200
+
+
+@app.after_request
+def add_perf_and_security_headers(response: Response) -> Response:
+    """Attach caching and hardening headers to every response.
+
+    Static assets get a long, immutable cache window; HTML and API responses
+    stay fresh so live stats and markup are never served stale.
+    """
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+
+    if request.path.startswith("/static/"):
+        response.headers.setdefault(
+            "Cache-Control", "public, max-age=2592000, immutable"
+        )
+    else:
+        response.headers.setdefault("Cache-Control", "no-cache")
+    return response
 
 
 def analyze(text: str) -> dict:
@@ -37,8 +62,36 @@ def analyze(text: str) -> dict:
 
 @app.route("/")
 def home():
-    """Serve the single-page card UI."""
-    return render_template("index.html")
+    """Serve the single-page card UI with SEO/social metadata."""
+    return render_template(
+        "index.html",
+        canonical_url=request.url_root,
+        og_image=url_for("static", filename="favicon.svg", _external=True),
+    )
+
+
+@app.route("/robots.txt")
+def robots():
+    """Allow crawlers everywhere and point them at the sitemap."""
+    body = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /api/\n"
+        f"Sitemap: {request.url_root}sitemap.xml\n"
+    )
+    return Response(body, mimetype="text/plain")
+
+
+@app.route("/sitemap.xml")
+def sitemap():
+    """Minimal sitemap listing the single crawlable page."""
+    body = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"  <url><loc>{request.url_root}</loc><changefreq>weekly</changefreq></url>\n"
+        "</urlset>\n"
+    )
+    return Response(body, mimetype="application/xml")
 
 
 @app.route("/api/analyze", methods=["POST"])
