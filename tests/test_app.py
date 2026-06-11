@@ -16,6 +16,42 @@ def test_analyze_empty():
     assert result["words"] == 0
     assert result["sentences"] == 0
     assert result["reading_seconds"] == 0
+    assert result["paragraphs"] == 0
+    assert result["unique_words"] == 0
+    assert result["readability"]["score"] is None
+
+
+def test_analyze_vocabulary():
+    result = flask_app.analyze("the clever cat sat on the mat")
+    # "the" appears twice, so seven words but six distinct ones.
+    assert result["unique_words"] == 6
+    assert result["top_word"] == "the"
+    assert result["top_word_count"] == 2
+    assert result["longest_word"] == "clever"
+
+
+def test_analyze_paragraphs():
+    result = flask_app.analyze("First para line one.\nStill first.\n\nSecond para.")
+    assert result["paragraphs"] == 2
+
+
+def test_syllable_estimate():
+    assert flask_app.count_syllables("cat") == 1
+    assert flask_app.count_syllables("apple") == 2
+    assert flask_app.count_syllables("readability") == 5
+
+
+def test_readability_scores_and_grades():
+    result = flask_app.analyze("The cat sat on the mat. It ran fast.")
+    readability = result["readability"]
+    assert 0 <= readability["score"] <= 100
+    assert readability["grade"] in {
+        "Very easy",
+        "Easy",
+        "Moderate",
+        "Difficult",
+        "Very difficult",
+    }
 
 
 def test_home_route():
