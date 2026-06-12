@@ -1,9 +1,10 @@
 # Flask Card App 🚀
 
 A tiny, tidy Flask app that turns a textarea into a live word lab. Type into
-the card and it counts your **characters, words and sentences**, estimates
-your **reading time**, and hands you a cheeky **reversed** copy of whatever you
-wrote — all without a single page reload.
+the card and it counts your **characters, words, unique words, sentences and
+paragraphs**, estimates your **reading time**, scores how easy your writing is
+to read, and hands you a cheeky **reversed** copy of whatever you wrote — all
+without a single page reload.
 
 It is small on purpose, but it is wired up like a grown-up app: environment-
 driven config, a clean JSON API, a health check for uptime probes, and a real
@@ -20,6 +21,10 @@ something bigger. Flask-y, not flaky.
 
 - **Live stats** — a debounced call to the backend as you type, so numbers
   update the instant you pause.
+- **Readability score** — a Flesch Reading Ease score (0–100) with a plain-
+  English grade, from "Very easy" to "Very difficult".
+- **Vocabulary insight** — unique-word and paragraph counts, plus the single
+  most-used word surfaced for screen readers.
 - **Real API** — `POST /api/analyze` returns clean JSON, so the front-end is
   just one polite `fetch` away from the data.
 - **Health check** — `GET /healthz` returns `{"status": "ok"}` for load
@@ -87,10 +92,17 @@ curl -X POST http://127.0.0.1:5000/api/analyze \
 ```json
 {
   "characters": 25,
-  "characters_no_spaces": 21,
+  "characters_no_spaces": 22,
   "words": 4,
   "sentences": 2,
+  "paragraphs": 1,
+  "unique_words": 4,
+  "longest_word": "Hello",
+  "avg_word_length": 5.0,
+  "top_word": "hello",
+  "top_word_count": 1,
   "reading_seconds": 1,
+  "readability": { "score": 99.1, "grade": "Very easy" },
   "reversed": "!skcor ksalF .dlrow olleH"
 }
 ```
@@ -102,7 +114,8 @@ pip install pytest
 python -m pytest
 ```
 
-Six quick tests covering the analyser and all three routes. Green is good.
+A handful of quick tests covering the analyser, the readability scoring and
+all three routes. Green is good.
 
 ## Project layout
 
