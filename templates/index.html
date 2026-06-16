@@ -5,8 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="A tiny Flask card app that live-analyses your text: characters, words, sentences, reading time and a reversed copy.">
     <meta name="color-scheme" content="light dark">
-    <title>Flask Card App</title>
+    <meta name="theme-color" content="#667eea" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1e1e2a" media="(prefers-color-scheme: dark)">
+    <meta name="robots" content="index, follow">
+    <meta name="keywords" content="text analysis, word counter, character counter, reading time, Flask app">
+    <title>Flask Card App — live text stats</title>
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Flask Card App">
+    <meta property="og:title" content="Flask Card App — live text stats">
+    <meta property="og:description" content="Type some text and watch the stats update live: characters, words, sentences, reading time and a reversed copy.">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:image" content="{{ og_image }}">
+
+    <!-- Twitter card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Flask Card App — live text stats">
+    <meta name="twitter:description" content="Type some text and watch the stats update live: characters, words, sentences, reading time and a reversed copy.">
+    <meta name="twitter:image" content="{{ og_image }}">
+
+    <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+    <link rel="preload" href="{{ url_for('static', filename='style.css') }}" as="style">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preload" href="{{ url_for('static', filename='app.js') }}" as="script">
 </head>
 <body>
     <main class="card">
@@ -43,6 +66,6 @@
         </p>
     </main>
 
-    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </body>
 </html>

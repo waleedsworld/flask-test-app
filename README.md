@@ -33,6 +33,11 @@ something bigger. Flask-y, not flaky.
   of the box.
 - **Responsive & accessible** — fluid card, real `<label>`s, focus rings, and
   an `aria-live` status region for screen readers.
+- **Search & social ready** — Open Graph and Twitter card tags, a canonical
+  URL, an SVG favicon, plus `robots.txt` and `sitemap.xml` routes.
+- **Fast & hardened** — long-lived immutable caching for static assets,
+  preloaded CSS/JS, a deferred script, and sensible security headers on every
+  response.
 - **Tested** — a small pytest suite covers the analyser and every route.
 
 ## Prerequisites
@@ -114,8 +119,8 @@ pip install pytest
 python -m pytest
 ```
 
-A handful of quick tests covering the analyser, the readability scoring and
-all three routes. Green is good.
+A focused suite covering the analyser, the readability scoring, every route,
+the SEO metadata and the response headers. Green is good.
 
 ## Project layout
 
@@ -128,7 +133,8 @@ flask-test-app/
 │   └── index.html      # the card UI
 ├── static/
 │   ├── style.css       # styles (light + dark)
-│   └── app.js          # fetch-and-render glue
+│   ├── app.js          # fetch-and-render glue
+│   └── favicon.svg     # scalable app icon
 └── tests/
     └── test_app.py     # pytest suite
 ```

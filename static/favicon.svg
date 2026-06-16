@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Flask Card App">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#667eea"/>
+      <stop offset="1" stop-color="#764ba2"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <rect x="16" y="14" width="32" height="36" rx="5" fill="#ffffff"/>
+  <rect x="22" y="22" width="20" height="3.5" rx="1.75" fill="#764ba2"/>
+  <rect x="22" y="30" width="20" height="3.5" rx="1.75" fill="#667eea"/>
+  <rect x="22" y="38" width="13" height="3.5" rx="1.75" fill="#a3a3b8"/>
+</svg>

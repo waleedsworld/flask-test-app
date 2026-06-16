@@ -79,3 +79,33 @@ def test_healthz():
     res = client.get("/healthz")
     assert res.status_code == 200
     assert res.get_json()["status"] == "ok"
+
+
+def test_home_has_seo_tags():
+    client = flask_app.app.test_client()
+    res = client.get("/")
+    assert b'property="og:title"' in res.data
+    assert b'rel="canonical"' in res.data
+
+
+def test_robots_txt():
+    client = flask_app.app.test_client()
+    res = client.get("/robots.txt")
+    assert res.status_code == 200
+    assert res.mimetype == "text/plain"
+    assert b"Sitemap:" in res.data
+
+
+def test_sitemap_xml():
+    client = flask_app.app.test_client()
+    res = client.get("/sitemap.xml")
+    assert res.status_code == 200
+    assert res.mimetype == "application/xml"
+    assert b"<urlset" in res.data
+
+
+def test_security_headers_present():
+    client = flask_app.app.test_client()
+    res = client.get("/")
+    assert res.headers["X-Content-Type-Options"] == "nosniff"
+    assert "Cache-Control" in res.headers
