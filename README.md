@@ -38,7 +38,8 @@ something bigger. Flask-y, not flaky.
 - **Fast & hardened** — long-lived immutable caching for static assets,
   preloaded CSS/JS, a deferred script, and sensible security headers on every
   response.
-- **Tested** — a small pytest suite covers the analyser and every route.
+- **Tested** — a thorough pytest suite covers the analyser and every route,
+  including edge cases, bad input and wrong HTTP methods.
 
 ## Prerequisites
 
@@ -115,28 +116,35 @@ curl -X POST http://127.0.0.1:5000/api/analyze \
 ## Running the tests
 
 ```bash
-pip install pytest
+pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-A focused suite covering the analyser, the readability scoring, every route,
-the SEO metadata and the response headers. Green is good.
+A thorough suite covering the analyser (word/sentence/character counts,
+reading time, readability scoring, Unicode, edge cases) and every route
+(success paths, SEO metadata, response headers, bad input, wrong HTTP methods
+and 404s). Green is good.
 
 ## Project layout
 
 ```
 flask-test-app/
-├── app.py              # Flask routes + the text analyser
-├── requirements.txt    # just Flask
-├── .env.example        # optional config knobs
+├── app.py                  # Flask routes + the text analyser
+├── requirements.txt        # just Flask
+├── requirements-dev.txt    # test dependencies (pytest)
+├── pytest.ini              # test configuration
+├── .env.example            # optional config knobs
 ├── templates/
-│   └── index.html      # the card UI
+│   └── index.html          # the card UI
 ├── static/
-│   ├── style.css       # styles (light + dark)
-│   ├── app.js          # fetch-and-render glue
-│   └── favicon.svg     # scalable app icon
+│   ├── style.css           # styles (light + dark)
+│   ├── app.js              # fetch-and-render glue
+│   └── favicon.svg         # scalable app icon
 └── tests/
-    └── test_app.py     # pytest suite
+    ├── conftest.py         # shared app/client fixtures
+    ├── test_app.py         # core smoke tests
+    ├── test_analyze.py     # analyser unit tests
+    └── test_api.py         # route + JSON API tests
 ```
 
 ## Live demo

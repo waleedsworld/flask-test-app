@@ -54,28 +54,24 @@ def test_readability_scores_and_grades():
     }
 
 
-def test_home_route():
-    client = flask_app.app.test_client()
+def test_home_route(client):
     res = client.get("/")
     assert res.status_code == 200
     assert b"Flask Card App" in res.data
 
 
-def test_api_analyze():
-    client = flask_app.app.test_client()
+def test_api_analyze(client):
     res = client.post("/api/analyze", json={"text": "one two three"})
     assert res.status_code == 200
     assert res.get_json()["words"] == 3
 
 
-def test_api_rejects_non_string():
-    client = flask_app.app.test_client()
+def test_api_rejects_non_string(client):
     res = client.post("/api/analyze", json={"text": 123})
     assert res.status_code == 400
 
 
-def test_healthz():
-    client = flask_app.app.test_client()
+def test_healthz(client):
     res = client.get("/healthz")
     assert res.status_code == 200
     assert res.get_json()["status"] == "ok"
