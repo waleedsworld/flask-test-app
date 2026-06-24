@@ -16,6 +16,11 @@ something bigger. Flask-y, not flaky.
   <img src="docs/media/mobile.png" alt="The Flask Card App on a phone" width="280">
 </p>
 
+The card counting a paragraph live — characters, words, sentences, reading
+time and a reversed copy, all in one glance:
+
+![The card with live stats after analysing a paragraph](assets/demo.png)
+
 ## Why it's cool
 
 - **Live stats** — a debounced call to the backend as you type, so numbers
