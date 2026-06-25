@@ -34,6 +34,11 @@ buttons, just a debounced round-trip to the backend.
   <em>The same card, fluid and legible on a phone.</em>
 </p>
 
+The card counting a paragraph live — characters, words, sentences, reading
+time and a reversed copy, all in one glance:
+
+![The card with live stats after analysing a paragraph](assets/demo.png)
+
 ## Features
 
 - **Live stats** — a debounced call to the backend as you type, so numbers
