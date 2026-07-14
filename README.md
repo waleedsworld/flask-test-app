@@ -1,0 +1,130 @@
+# Flask Card App 🚀
+
+A tiny, tidy Flask app that turns a textarea into a live word lab. Type into
+the card and it counts your **characters, words and sentences**, estimates
+your **reading time**, and hands you a cheeky **reversed** copy of whatever you
+wrote — all without a single page reload.
+
+It is small on purpose, but it is wired up like a grown-up app: environment-
+driven config, a clean JSON API, a health check for uptime probes, and a real
+test suite. Perfect as a first Flask project or a comfy skeleton to grow into
+something bigger. Flask-y, not flaky.
+
+![The Flask Card App on desktop](docs/media/desktop.png)
+
+<p align="center">
+  <img src="docs/media/mobile.png" alt="The Flask Card App on a phone" width="280">
+</p>
+
+## Why it's cool
+
+- **Live stats** — a debounced call to the backend as you type, so numbers
+  update the instant you pause.
+- **Real API** — `POST /api/analyze` returns clean JSON, so the front-end is
+  just one polite `fetch` away from the data.
+- **Health check** — `GET /healthz` returns `{"status": "ok"}` for load
+  balancers, uptime pings and happy deploys.
+- **Looks good in the dark** — respects your system light/dark preference out
+  of the box.
+- **Responsive & accessible** — fluid card, real `<label>`s, focus rings, and
+  an `aria-live` status region for screen readers.
+- **Tested** — a small pytest suite covers the analyser and every route.
+
+## Prerequisites
+
+You only need **Python 3.9+** (it is happy all the way up to 3.14). Check what
+you have:
+
+```bash
+python3 --version
+```
+
+No Python yet? Grab it from [python.org/downloads](https://www.python.org/downloads/).
+
+## Get it running (copy-paste friendly)
+
+```bash
+# 1. Clone the repo and hop in
+git clone https://github.com/waleedsworld/flask-test-app.git
+cd flask-test-app
+
+# 2. Make a virtual environment (keeps your system Python tidy)
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+
+# 3. Install the one dependency
+pip install -r requirements.txt
+
+# 4. Fire it up
+python app.py
+```
+
+Now open **http://127.0.0.1:5000** and start typing. That's the whole show. 🎉
+
+### Tweaking the settings (optional)
+
+Everything has a sensible default, but you can override via environment
+variables (see [`.env.example`](.env.example)):
+
+| Variable      | Default     | What it does                                   |
+| ------------- | ----------- | ---------------------------------------------- |
+| `FLASK_DEBUG` | `0`         | Set to `1` for auto-reload + full tracebacks   |
+| `HOST`        | `127.0.0.1` | Use `0.0.0.0` to expose it on your network     |
+| `PORT`        | `5000`      | Change the port it listens on                  |
+
+```bash
+FLASK_DEBUG=1 PORT=8000 python app.py
+```
+
+## The API
+
+```bash
+curl -X POST http://127.0.0.1:5000/api/analyze \
+     -H "Content-Type: application/json" \
+     -d '{"text": "Hello world. Flask rocks!"}'
+```
+
+```json
+{
+  "characters": 25,
+  "characters_no_spaces": 21,
+  "words": 4,
+  "sentences": 2,
+  "reading_seconds": 1,
+  "reversed": "!skcor ksalF .dlrow olleH"
+}
+```
+
+## Running the tests
+
+```bash
+pip install pytest
+python -m pytest
+```
+
+Six quick tests covering the analyser and all three routes. Green is good.
+
+## Project layout
+
+```
+flask-test-app/
+├── app.py              # Flask routes + the text analyser
+├── requirements.txt    # just Flask
+├── .env.example        # optional config knobs
+├── templates/
+│   └── index.html      # the card UI
+├── static/
+│   ├── style.css       # styles (light + dark)
+│   └── app.js          # fetch-and-render glue
+└── tests/
+    └── test_app.py     # pytest suite
+```
+
+## Live demo
+
+Deploying soon — a hosted version is on the way. In the meantime the two
+minutes above get it running locally.
+
+## License
+
+MIT — do whatever makes you happy. Have fun and count some words. 🧮
